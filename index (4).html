@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>한국라이프교육복지협회 (KLEWA) | 생애주기 평생교육·사회복지</title>
+<meta name="description" content="한국라이프교육복지협회(KLEWA)는 인간의 생애주기 전반에 걸친 평생교육과 사회복지 증진을 통해 모든 국민의 자아실현과 사회적 통합을 지원합니다." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="한국라이프교육복지협회 (KLEWA)" />
+<meta property="og:description" content="생애주기 전반의 평생교육과 사회복지 증진을 통해 모든 국민의 자아실현과 사회적 통합을 지원합니다." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+<style>
+  :root {
+    --green-900: #0f2e23;
+    --green-800: #14392c;
+    --green-700: #1d5240;
+    --green-600: #2c6e54;
+    --green-500: #3d8a6b;
+    --green-300: #8bc0a8;
+    --ivory: #f7f3e9;
+    --ivory-deep: #efe8d6;
+    --paper: #fdfbf5;
+    --gold: #c8973f;
+    --gold-soft: #e0b765;
+    --ink: #20231f;
+    --ink-soft: #4a4f47;
+    --line: rgba(20, 57, 44, 0.14);
+
+    --serif: 'Noto Serif KR', serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --maxw: 1180px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  /* ===== NAV ===== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding: 22px 0;
+  }
+  header.scrolled {
+    background: rgba(253, 251, 245, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line);
+    padding: 12px 0;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand .mark {
+    width: 40px; height: 40px; flex-shrink: 0;
+  }
+  .brand .name { line-height: 1.15; }
+  .brand .ko { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; color: var(--green-800); }
+  .brand .en { font-size: 0.62rem; letter-spacing: 0.18em; color: var(--ink-soft); font-weight: 600; }
+  header.scrolled .brand .ko { color: var(--green-800); }
+
+  /* hero overlay nav colors */
+  header:not(.scrolled) .brand .ko { color: var(--ivory); }
+  header:not(.scrolled) .brand .en { color: rgba(247,243,233,0.7); }
+  header:not(.scrolled) .nav-links a { color: rgba(247,243,233,0.88); }
+  header:not(.scrolled) .menu-btn span { background: var(--ivory); }
+
+  .nav-links { display: flex; align-items: center; gap: 34px; }
+  .nav-links a {
+    font-size: 0.92rem; font-weight: 600; color: var(--ink-soft);
+    position: relative; transition: color .25s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -6px;
+    width: 0; height: 2px; background: var(--gold); transition: width .3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold); color: var(--green-900) !important;
+    padding: 9px 20px; border-radius: 999px; font-weight: 700 !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-soft); }
+
+  .menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+  .menu-btn span { width: 24px; height: 2px; background: var(--green-800); transition: .3s; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background:
+      radial-gradient(140% 120% at 85% 10%, rgba(45,110,84,0.55), transparent 55%),
+      radial-gradient(120% 100% at 0% 100%, rgba(15,46,35,0.6), transparent 60%),
+      linear-gradient(160deg, var(--green-800) 0%, var(--green-900) 100%);
+    color: var(--ivory);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(247,243,233,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.6;
+  }
+  .hero-rings {
+    position: absolute; right: -180px; top: 50%; transform: translateY(-50%);
+    width: 720px; height: 720px; opacity: 0.5; pointer-events: none;
+  }
+  .hero-rings circle { fill: none; stroke: rgba(200,151,63,0.28); stroke-width: 1; }
+  .hero-content { position: relative; z-index: 3; max-width: 740px; }
+  .hero .eyebrow { color: var(--gold-soft); }
+  .hero .eyebrow::before { background: var(--gold-soft); }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.4rem);
+    font-weight: 900;
+    margin: 26px 0 22px;
+    color: #fff;
+  }
+  .hero h1 .accent { color: var(--gold-soft); }
+  .hero p.lead {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: rgba(247,243,233,0.82);
+    max-width: 600px;
+    font-weight: 400;
+  }
+  .hero-en {
+    margin-top: 30px;
+    font-size: 0.82rem; letter-spacing: 0.22em;
+    color: rgba(247,243,233,0.55); font-weight: 600;
+  }
+  .hero-actions { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 15px 30px; border-radius: 999px;
+    font-weight: 700; font-size: 0.98rem;
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary { background: var(--gold); color: var(--green-900); box-shadow: 0 10px 30px rgba(200,151,63,0.35); }
+  .btn-primary:hover { transform: translateY(-3px); background: var(--gold-soft); }
+  .btn-ghost { border: 1.5px solid rgba(247,243,233,0.4); color: var(--ivory); }
+  .btn-ghost:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+
+  .hero-foot {
+    position: absolute; bottom: 34px; left: 0; right: 0; z-index: 3;
+  }
+  .hero-foot .wrap { display: flex; gap: 40px; flex-wrap: wrap; }
+  .hero-stat .num { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--gold-soft); }
+  .hero-stat .lab { font-size: 0.82rem; color: rgba(247,243,233,0.7); }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .hero-content > * { opacity: 0; transform: translateY(24px); animation: heroIn .9s forwards; }
+  .hero-content > *:nth-child(1) { animation-delay: .15s; }
+  .hero-content > *:nth-child(2) { animation-delay: .3s; }
+  .hero-content > *:nth-child(3) { animation-delay: .45s; }
+  .hero-content > *:nth-child(4) { animation-delay: .6s; }
+  .hero-content > *:nth-child(5) { animation-delay: .75s; }
+  @keyframes heroIn { to { opacity: 1; transform: none; } }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 110px 0; }
+  .sec-head { max-width: 720px; margin-bottom: 56px; }
+  .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 18px 0 18px; color: var(--green-800); }
+  .sec-head p { color: var(--ink-soft); font-size: 1.05rem; }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--ivory); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .about-statement {
+    font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 500; line-height: 1.65; color: var(--green-800);
+  }
+  .about-statement b { color: var(--gold); font-weight: 700; }
+  .about-text p { color: var(--ink-soft); margin-bottom: 18px; }
+  .values { display: grid; gap: 18px; }
+  .value-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 26px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .value-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(15,46,35,0.08); }
+  .value-card .ic {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px;
+    background: var(--green-700); color: var(--gold-soft);
+    display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 1.3rem;
+  }
+  .value-card h4 { font-size: 1.08rem; color: var(--green-800); margin-bottom: 4px; }
+  .value-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* ===== LIFECYCLE ===== */
+  #lifecycle { background: var(--green-900); color: var(--ivory); position: relative; overflow: hidden; }
+  #lifecycle::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(247,243,233,0.04) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  #lifecycle .sec-head h2 { color: #fff; }
+  #lifecycle .sec-head p { color: rgba(247,243,233,0.72); }
+  #lifecycle .eyebrow { color: var(--gold-soft); }
+  #lifecycle .eyebrow::before { background: var(--gold-soft); }
+  .life-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; z-index: 2; }
+  .life-track::before {
+    content: ""; position: absolute; top: 33px; left: 6%; right: 6%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  }
+  .life-stage { text-align: center; position: relative; }
+  .life-stage .dot {
+    width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 22px;
+    background: var(--green-700); border: 2px solid var(--gold-soft);
+    display: grid; place-items: center; font-size: 1.7rem;
+    transition: transform .3s ease, background .3s ease;
+  }
+  .life-stage:hover .dot { transform: scale(1.12); background: var(--gold); }
+  .life-stage h4 { font-size: 1.15rem; color: var(--gold-soft); margin-bottom: 8px; }
+  .life-stage p { font-size: 0.86rem; color: rgba(247,243,233,0.7); }
+
+  /* ===== PROGRAMS ===== */
+  #programs { background: var(--paper); }
+  .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .prog-card {
+    position: relative; background: var(--ivory); border-radius: 18px; padding: 36px 30px;
+    border: 1px solid var(--line); overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .prog-card::before {
+    content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .4s ease;
+  }
+  .prog-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(15,46,35,0.12); }
+  .prog-card:hover::before { transform: scaleX(1); }
+  .prog-num { font-family: var(--serif); font-size: 0.85rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; }
+  .prog-card h3 { font-size: 1.28rem; color: var(--green-800); margin: 14px 0 12px; }
+  .prog-card p { font-size: 0.94rem; color: var(--ink-soft); }
+
+  /* ===== ORGANIZATION ===== */
+  #org { background: var(--ivory); }
+  .org-chart { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .org-node {
+    background: var(--green-800); color: var(--ivory);
+    border-radius: 14px; padding: 18px 38px; text-align: center;
+    box-shadow: 0 12px 30px rgba(15,46,35,0.14);
+  }
+  .org-node.top { background: var(--gold); color: var(--green-900); }
+  .org-node .t { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
+  .org-node .s { font-size: 0.82rem; opacity: 0.82; }
+  .org-line { width: 2px; height: 34px; background: var(--line); }
+  .org-row { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .org-row .org-node { background: var(--paper); color: var(--green-800); border: 1.5px solid var(--green-300); box-shadow: none; min-width: 180px; }
+  .org-detail { margin-top: 54px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .org-item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .org-item h4 { color: var(--green-700); font-size: 1.05rem; margin-bottom: 8px; }
+  .org-item p { font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* ===== JOIN ===== */
+  #join { background: var(--green-800); color: var(--ivory); }
+  #join .sec-head h2 { color: #fff; }
+  #join .sec-head p { color: rgba(247,243,233,0.75); }
+  #join .eyebrow { color: var(--gold-soft); }
+  #join .eyebrow::before { background: var(--gold-soft); }
+  .join-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .join-card {
+    background: rgba(247,243,233,0.05); border: 1px solid rgba(247,243,233,0.16);
+    border-radius: 18px; padding: 34px 30px; transition: background .3s ease, transform .3s ease;
+  }
+  .join-card:hover { background: rgba(247,243,233,0.1); transform: translateY(-6px); }
+  .join-card .ic { font-size: 2rem; margin-bottom: 16px; }
+  .join-card h3 { color: var(--gold-soft); font-size: 1.25rem; margin-bottom: 10px; }
+  .join-card p { color: rgba(247,243,233,0.78); font-size: 0.93rem; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .contact-info dl { display: grid; grid-template-columns: 120px 1fr; gap: 14px 20px; }
+  .contact-info dt { font-weight: 700; color: var(--green-700); font-family: var(--serif); }
+  .contact-info dd { color: var(--ink-soft); }
+  .contact-info dd a { color: var(--ink-soft); border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+  .contact-info dd a:hover { color: var(--gold); border-color: var(--gold); }
+  .contact-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact-card .btn-ghost { color: var(--ivory); }
+  .contact-card {
+    background: linear-gradient(150deg, var(--green-700), var(--green-900));
+    color: var(--ivory); border-radius: 22px; padding: 46px 42px;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::after {
+    content: ""; position: absolute; right: -60px; bottom: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    border: 1px solid rgba(200,151,63,0.3);
+  }
+  .contact-card h3 { color: #fff; font-size: 1.6rem; margin-bottom: 10px; }
+  .contact-card p { color: rgba(247,243,233,0.8); margin-bottom: 24px; }
+  .contact-card .btn-primary { box-shadow: none; }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--green-900); color: rgba(247,243,233,0.7); padding: 60px 0 36px; }
+  .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; align-items: flex-start; padding-bottom: 36px; border-bottom: 1px solid rgba(247,243,233,0.12); }
+  .foot-brand .ko { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--ivory); }
+  .foot-brand .en { font-size: 0.72rem; letter-spacing: 0.2em; margin-top: 4px; }
+  .foot-brand p { font-size: 0.88rem; margin-top: 14px; max-width: 340px; }
+  .foot-links { display: flex; gap: 60px; flex-wrap: wrap; }
+  .foot-col h5 { color: var(--gold-soft); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; }
+  .foot-col a { display: block; font-size: 0.9rem; margin-bottom: 9px; color: rgba(247,243,233,0.68); transition: color .25s; }
+  .foot-col a:hover { color: var(--gold-soft); }
+  .foot-bot { padding-top: 28px; font-size: 0.8rem; color: rgba(247,243,233,0.5); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* ===== FLOATING ACTIONS ===== */
+  .fab-wrap { position: fixed; right: 22px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; gap: 12px; }
+  .fab {
+    width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer;
+    display: grid; place-items: center; font-size: 1.3rem;
+    box-shadow: 0 10px 26px rgba(15,46,35,0.28); transition: transform .25s ease, opacity .3s ease, visibility .3s;
+  }
+  .fab:hover { transform: translateY(-4px); }
+  .fab-call { background: var(--gold); color: var(--green-900); text-decoration: none; }
+  .fab-top { background: var(--green-700); color: var(--ivory); opacity: 0; visibility: hidden; }
+  .fab-top.show { opacity: 1; visibility: visible; }
+  @media (max-width: 640px) { .fab-wrap { right: 16px; bottom: 16px; } .fab { width: 50px; height: 50px; } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+    .prog-grid, .join-grid, .org-detail { grid-template-columns: 1fr 1fr; }
+    .life-track { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .life-track::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 76px 0; }
+    .menu-btn { display: flex; z-index: 120; }
+    .nav-links {
+      position: fixed; inset: 0 0 0 auto; width: 78%; max-width: 320px;
+      background: var(--green-900); flex-direction: column; justify-content: center;
+      gap: 26px; padding: 40px; transform: translateX(100%); transition: transform .4s ease;
+    }
+    .nav-links.open { transform: none; }
+    header:not(.scrolled) .nav-links a, .nav-links a { color: var(--ivory); }
+    .nav-links .nav-cta { color: var(--green-900) !important; }
+    .prog-grid, .join-grid, .org-detail, .life-track { grid-template-columns: 1fr; }
+    .org-row { flex-direction: column; align-items: stretch; }
+    .hero-foot { position: static; margin-top: 50px; }
+    .hero { padding: 130px 0 70px; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="23" stroke="#c8973f" stroke-width="2"/>
+        <path d="M24 10c-5 6-5 12 0 14 5-2 5-8 0-14z" fill="#e0b765"/>
+        <path d="M14 22c5 1 8 5 8 10-6 0-9-4-8-10z" fill="#8bc0a8"/>
+        <path d="M34 22c-5 1-8 5-8 10 6 0 9-4 8-10z" fill="#8bc0a8"/>
+        <circle cx="24" cy="33" r="3" fill="#c8973f"/>
+      </svg>
+      <span class="name">
+        <span class="ko">한국라이프교육복지협회</span><br>
+        <span class="en">KLEWA</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">소개</a>
+      <a href="#lifecycle">생애주기</a>
+      <a href="#programs">사업</a>
+      <a href="#org">조직</a>
+      <a href="#join">참여안내</a>
+      <a href="#contact" class="nav-cta">문의하기</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <svg class="hero-rings" viewBox="0 0 720 720">
+    <circle cx="360" cy="360" r="120"/>
+    <circle cx="360" cy="360" r="200"/>
+    <circle cx="360" cy="360" r="280"/>
+    <circle cx="360" cy="360" r="358"/>
+  </svg>
+  <div class="wrap hero-content">
+    <span class="eyebrow">생애주기 평생교육 · 사회복지</span>
+    <h1>한 사람의 일생을<br><span class="accent">교육과 돌봄</span>으로<br>함께합니다</h1>
+    <p class="lead">한국라이프교육복지협회는 인간의 생애주기 전반에 걸친 평생교육과 사회복지 증진을 통해 모든 국민이 자아실현과 사회적 통합을 이룰 수 있도록 지원합니다.</p>
+    <div class="hero-actions">
+      <a href="#about" class="btn btn-primary">협회 소개 보기 →</a>
+      <a href="#join" class="btn btn-ghost">함께 참여하기</a>
+    </div>
+    <div class="hero-en">KOREA LIFE EDUCATION &amp; WELFARE ASSOCIATION</div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div class="hero-stat"><div class="num">5단계</div><div class="lab">영유아부터 노년까지 생애주기 지원</div></div>
+      <div class="hero-stat"><div class="num">10개</div><div class="lab">핵심 교육·복지 사업 영역</div></div>
+      <div class="hero-stat"><div class="num">대전</div><div class="lab">주사무소 · 국내외 지부 운영</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">About KLEWA</span>
+      <h2>협회 소개</h2>
+      <p>평생교육과 사회복지가 만나는 자리에서, 우리는 모든 세대가 배우고 성장하며 더불어 살아가는 사회를 만들어 갑니다.</p>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-statement">
+          본 협회는 인간의 생애주기 전반에 걸친 <b>평생교육</b>과 <b>사회복지 증진</b>을 통하여, 모든 국민이 자아실현과 사회적 통합을 이룰 수 있도록 지원함을 목적으로 합니다.
+        </p>
+        <div class="about-text" style="margin-top:28px;">
+          <p>한국라이프교육복지협회(KLEWA)는 영유아부터 노년에 이르기까지, 삶의 모든 단계에서 누구도 소외되지 않는 배움과 돌봄의 환경을 만들기 위해 설립된 비영리민간단체입니다.</p>
+          <p>저소득층·다문화가정·노인·장애인 등 사회적 약자를 위한 복지 지원과 함께, 평생교육 전문인력 양성, 연구와 정책 제안, 지역사회 협력 네트워크 구축을 통해 교육과 복지의 선순환을 실현합니다.</p>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value-card">
+          <div class="ic">育</div>
+          <div><h4>생애주기 평생교육</h4><p>영유아·청소년·청년·중장년·노년 등 각 단계에 맞춘 교육 프로그램을 개발·운영합니다.</p></div>
+        </div>
+        <div class="value-card">
+          <div class="ic">福</div>
+          <div><h4>사회복지 증진</h4><p>사회적 약자를 위한 실질적 복지 지원으로 사회적 통합을 실현합니다.</p></div>
+        </div>
+        <div class="value-card">
+          <div class="ic">連</div>
+          <div><h4>협력 네트워크</h4><p>기관·단체·기업과의 협력을 통해 공동의 가치를 만들어 갑니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIFECYCLE ===== -->
+<section id="lifecycle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Life Cycle</span>
+      <h2>생애주기 전반을 함께합니다</h2>
+      <p>삶의 어느 단계에 있든, 배움과 돌봄은 멈추지 않아야 합니다. 협회는 다섯 단계의 생애주기에 맞춘 교육과 복지를 제공합니다.</p>
+    </div>
+    <div class="life-track reveal">
+      <div class="life-stage"><div class="dot">🍼</div><h4>영유아</h4><p>건강한 성장과 발달의 기초를 다지는 돌봄과 교육</p></div>
+      <div class="life-stage"><div class="dot">🎒</div><h4>청소년</h4><p>배움과 진로 탐색, 정서적 지지를 위한 프로그램</p></div>
+      <div class="life-stage"><div class="dot">🌱</div><h4>청년</h4><p>자립과 사회 진출을 돕는 역량 강화 교육</p></div>
+      <div class="life-stage"><div class="dot">💼</div><h4>중장년</h4><p>재교육과 전환기 지원, 사회 참여 활성화</p></div>
+      <div class="life-stage"><div class="dot">🌳</div><h4>노년</h4><p>활기찬 노후와 평생학습을 위한 복지 지원</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our Work</span>
+      <h2>주요 사업</h2>
+      <p>협회의 목적을 달성하기 위해 교육·복지·연구·협력의 전 영역에서 다음과 같은 사업을 수행합니다.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card reveal"><div class="prog-num">01</div><h3>생애주기별 교육·복지</h3><p>영유아·청소년·청년·중장년·노년 등 생애주기별 교육 및 복지 프로그램을 개발하고 운영합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">02</div><h3>연구 · 정책 · 강사 양성</h3><p>평생교육 관련 연구와 정책 제안, 강사 양성 및 현장 인력 교육을 수행합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">03</div><h3>사회적 약자 복지 지원</h3><p>저소득층·다문화가정·노인·장애인 등을 대상으로 한 복지 지원 사업을 추진합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">04</div><h3>협력 네트워크 구축</h3><p>사회복지 관련 기관·단체 간 협력 네트워크를 구축하고 공동사업을 추진합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">05</div><h3>학술대회 · 간행물</h3><p>교육·복지 관련 학술대회, 포럼, 세미나를 개최하고 간행물을 발간합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">06</div><h3>전문인력 양성</h3><p>사회복지사·평생교육사 등 전문인력을 양성하고 역량을 강화합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">07</div><h3>자원봉사 · 후원 활성화</h3><p>자원봉사와 후원 활동을 조직화하고 지속 가능하도록 활성화합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">08</div><h3>위탁사업 수행</h3><p>정부 및 지방자치단체의 위탁 사업을 책임 있게 수행합니다.</p></div>
+      <div class="prog-card reveal"><div class="prog-num">09</div><h3>목적사업 · 수익사업</h3><p>협회의 목적사업 달성을 위한 수익사업 및 부대사업을 운영합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ORGANIZATION ===== -->
+<section id="org">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Governance</span>
+      <h2>조직 구성</h2>
+      <p>총회를 최고 의결기관으로, 이사회와 자문위원회, 사무국이 유기적으로 협력하며 투명하게 운영됩니다.</p>
+    </div>
+    <div class="org-chart reveal">
+      <div class="org-node top"><div class="t">총회</div><div class="s">최고 의결기관 · 전 회원으로 구성</div></div>
+      <div class="org-line"></div>
+      <div class="org-node"><div class="t">회장 · 이사회</div><div class="s">회장 1인 / 이사 5~10인 / 감사 1인</div></div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-node"><div class="t">자문위원회</div><div class="s">7인 이내 자문위원</div></div>
+        <div class="org-node"><div class="t">사무국</div><div class="s">실무 집행 조직</div></div>
+      </div>
+    </div>
+    <div class="org-detail">
+      <div class="org-item reveal"><h4>총회</h4><p>임원의 선출·해임, 정관 변경, 예산·결산 및 사업계획 승인 등 협회의 중요사항을 심의·의결하는 최고 의결기관입니다.</p></div>
+      <div class="org-item reveal"><h4>이사회</h4><p>회장과 이사로 구성되며, 협회의 주요 사항을 심의·의결합니다. 근로자 대표와 수혜자·연계기업 대표를 반드시 포함합니다.</p></div>
+      <div class="org-item reveal"><h4>감사</h4><p>일반회계 및 운영 전반을 감사하고, 부정·부당한 사항에 대해 시정을 요구할 수 있습니다.</p></div>
+      <div class="org-item reveal"><h4>자문위원회</h4><p>근로자·수혜자 대표와 전문가가 참여하여 사업계획·예산·실적 등에 대한 의견을 제시합니다.</p></div>
+      <div class="org-item reveal"><h4>사무국</h4><p>협회 업무를 효율적으로 집행하기 위한 실무 조직으로, 이사회 결의에 따라 부서를 구성합니다.</p></div>
+      <div class="org-item reveal"><h4>회원</h4><p>설립 취지에 동의하고 이사회 승인을 받은 분들로, 총회를 통해 협회 운영에 참여합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOIN ===== -->
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Get Involved</span>
+      <h2>함께 만들어 갑니다</h2>
+      <p>회원 가입, 자원봉사, 후원 — 각자의 자리에서 교육과 복지의 선순환에 함께 참여할 수 있습니다.</p>
+    </div>
+    <div class="join-grid">
+      <div class="join-card reveal"><div class="ic">🤝</div><h3>회원 가입</h3><p>설립 취지에 동의하시는 분은 누구나 가입신청서를 제출하고 이사회 승인을 거쳐 회원이 될 수 있습니다. 총회를 통해 협회 운영에 직접 참여하실 수 있습니다.</p></div>
+      <div class="join-card reveal"><div class="ic">🌟</div><h3>자원봉사</h3><p>생애주기별 교육·복지 프로그램과 지역사회 활동에 함께해 주세요. 여러분의 시간과 재능이 누군가의 삶을 바꿉니다.</p></div>
+      <div class="join-card reveal"><div class="ic">💛</div><h3>후원하기</h3><p>정기·일시 후원으로 사회적 약자를 위한 복지 지원과 평생교육 사업을 든든히 뒷받침할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>문의 및 오시는 길</h2>
+      <p>협회 활동에 대한 문의나 참여를 원하시면 언제든 연락해 주세요.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <dl>
+          <dt>주사무소</dt><dd>대전광역시</dd>
+          <dt>지부</dt><dd>필요에 따라 국내·국외 지부 운영</dd>
+          <dt>설립일</dt><dd>2025년 11월 1일</dd>
+          <dt>단체구분</dt><dd>비영리민간단체</dd>
+          <dt>이메일</dt><dd><a href="mailto:cheolminroka@naver.com">cheolminroka@naver.com</a></dd>
+          <dt>대표전화</dt><dd><a href="tel:042-826-6516">042-826-6516</a></dd>
+          <dt>휴대전화</dt><dd><a href="tel:010-5831-6514">010-5831-6514</a></dd>
+        </dl>
+      </div>
+      <div class="contact-card reveal">
+        <h3>협회와 함께하세요</h3>
+        <p>회원 가입, 후원, 협력 사업 제안 등 어떤 문의든 환영합니다. 아래로 연락 주시면 담당자가 빠르게 안내해 드리겠습니다.</p>
+        <div class="contact-btns">
+          <a href="mailto:cheolminroka@naver.com" class="btn btn-primary">이메일 보내기 →</a>
+          <a href="tel:042-826-6516" class="btn btn-ghost">전화 문의 042-826-6516</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="ko">한국라이프교육복지협회</div>
+        <div class="en">KOREA LIFE EDUCATION &amp; WELFARE ASSOCIATION · KLEWA</div>
+        <p>인간의 생애주기 전반에 걸친 평생교육과 사회복지 증진을 통해 모든 국민의 자아실현과 사회적 통합을 지원합니다.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>바로가기</h5>
+          <a href="#about">협회 소개</a>
+          <a href="#lifecycle">생애주기</a>
+          <a href="#programs">주요 사업</a>
+          <a href="#org">조직 구성</a>
+        </div>
+        <div class="foot-col">
+          <h5>참여</h5>
+          <a href="#join">참여 안내</a>
+          <a href="#contact">문의하기</a>
+          <a href="mailto:cheolminroka@naver.com">회원 가입</a>
+          <a href="mailto:cheolminroka@naver.com">후원하기</a>
+        </div>
+        <div class="foot-col">
+          <h5>연락처</h5>
+          <a href="mailto:cheolminroka@naver.com">cheolminroka@naver.com</a>
+          <a href="tel:042-826-6516">대표 042-826-6516</a>
+          <a href="tel:010-5831-6514">휴대 010-5831-6514</a>
+          <a href="#contact">대전광역시</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2025 한국라이프교육복지협회 (KLEWA). All rights reserved.</span>
+      <span>대전광역시 · 비영리민간단체</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ACTIONS ===== -->
+<div class="fab-wrap">
+  <a href="tel:042-826-6516" class="fab fab-call" aria-label="전화 문의" title="전화 문의">📞</a>
+  <button class="fab fab-top" id="fabTop" aria-label="맨 위로" title="맨 위로">↑</button>
+</div>
+
+<script>
+  // sticky header
+  const header = document.getElementById('header');
+  const fabTop = document.getElementById('fabTop');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    fabTop.classList.toggle('show', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  fabTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4 * 0.08) + 's';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
